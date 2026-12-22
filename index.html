@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steel Section Price Calculator</title>
+  </head>
+  <body>
+    <div class="container">
+      <!-- การ์ดซ้าย: เครื่องคิดเลขหลัก -->
+      <div class="card">
+        <h2>Steel Section Price Calculator</h2>
+        <p class="subtitle">คำนวณน้ำหนัก พื้นที่ทาสี และราคางานเหล็ก</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="shape">Steel Shape</label>
+            <select id="shape"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="section">Steel Section</label>
+            <select id="section"></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="weight">Unit Weight (kg/m)</label>
+            <input id="weight" type="number" readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="paintarea">Paint Area (m²/m)</label>
+            <input id="paintarea" type="number" readonly>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="length">Length (m)</label>
+            <input id="length" type="number" value="1">
+          </div>
+
+          
+        </div>
+
+        <button onclick="calculate()">Calculate</button>
+
+        <h3 id="result"></h3>
+      </div>
+<!--------------------------------------------------------------------------------->
+      <!-- การ์ดขวา: รายละเอียดราคา Steel Price -->
+      
+      <div class="card">
+        <h2>Steel Price</h2>
+        <p class="subtitle">รายละเอียดต้นทุนเหล็ก (THB/kg)</p>
+              <!-- เพิ่ม Dropdown-->
+              <div class="form-row">
+  <div class="form-group">
+    <label for="projectType">Project Type (Norm Preset)</label>
+    <select id="projectType">
+      <option value="private">งานเอกชน (Private)</option>
+      <option value="government">งานรัฐบาล (Government)</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="calcMode">Cost Calculation Mode</label>
+    <select id="calcMode">
+      <option value="mode1">Supply: (Raw+Loss+Con) + Shop + Fab | Install: Erec + Trans</option>
+      <option value="mode2" selected>Mat: (Raw+Loss+Con) | Lab: Shop+Fab+Erec+Trans</option>
+    </select>
+  </div>
+</div>
+
+        
+        <div class="form-row">
+          <!-- คอลัมน์ซ้าย -->
+          <div>
+            <div class="form-group">
+              <label for="rawMat">Raw Material</label>
+              <input id="rawMat" type="number" value="27" class="cost-input">
+            </div>
+
+            <div class="form-group">
+              <label for="loss">Loss %<span class="norm-badge" id="norm-loss"></span></label>
+              <input id="loss" type="number" value="10" class="cost-input">
+            </div>
+
+            <div class="form-group">
+              <label for="connection">Connection %<span class="norm-badge" id="norm-connection"></span></label>
+              <input id="connection" type="number" value="7" class="cost-input">
+            </div>
+
+            
+            
+          </div>
+
+          <!-- คอลัมน์ขวา -->
+          <div>
+            
+            <div class="form-group">
+              <label for="shopDwg">Shop Dwg.<span class="norm-badge" id="norm-shopDwg"></span></label>
+              <input id="shopDwg" type="number" value="1.5" class="cost-input">
+            </div>
+
+            <div class="form-group">
+              <label for="fabrication">Fabrication<span class="norm-badge" id="norm-fabrication"></span></label>
+              <input id="fabrication" type="number" value="14.5" class="cost-input">
+            </div>
+
+            <div class="form-group">
+              <label for="erection">Erection<span class="norm-badge" id="norm-erection"></span></label>
+              <input id="erection" type="number" value="12" class="cost-input">
+            </div>
+
+            <div class="form-group">
+              <label for="transport">Transport<span class="norm-badge" id="norm-transport"></label>
+              <input id="transport" type="number" value="1" class="cost-input">
+            </div>
+
+            
+            
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+              <label for="material">Material (Total)</label>
+              <input id="material" type="number" value="" readonly>
+            </div>
+          <div class="form-group">
+              <label for="labour">Labour (Total)</label>
+              <input id="labour" type="number" value="" readonly>
+            </div>
+          <div class="form-group">
+  <label for="totalRate">Total (Mat + Labour) (THB/kg)</label>
+  <input id="totalRate" type="number" readonly>
+</div>
+
+        </div>
+        
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
